@@ -1,12 +1,13 @@
 require "language/node"
 require "json"
+require "digest"
 
 class Agenticos < Formula
   desc "AI-native project management MCP server for coding agents"
   homepage "https://github.com/madlouse/AgenticOS"
-  url "https://github.com/madlouse/homebrew-agenticos/releases/download/v0.6.4/agenticos-mcp-0.6.4.tgz"
-  version "0.6.4"
-  sha256 "5c7129933e829e62d5b3f05e4b09f5f71681dc2b788b9e729251f3fd41ae25fa"
+  url "https://github.com/madlouse/homebrew-agenticos/releases/download/v0.6.5/agenticos-mcp-0.6.5.tgz"
+  version "0.6.5"
+  sha256 "fc2ce20d8c61f7896e2c31ecde8eda3d3b3823adcd5cc4f256bf30fe2dfb5943"
   license "MIT"
 
   depends_on "node"
@@ -26,6 +27,7 @@ class Agenticos < Formula
   end
 
   def post_install
+    system "node", libexec/"lib/node_modules/agenticos-mcp/bin/seal-operator-presence.mjs"
     (var/"agenticos").mkpath
     ohai "AgenticOS installed!"
     ohai "Workspace directory created at: #{var}/agenticos"
@@ -150,5 +152,9 @@ class Agenticos < Formula
       assert installed.realpath.to_s.start_with?("#{prefix.realpath}/")
     end
     assert_match version.to_s, shell_output("#{bin}/agenticos-mcp --version")
+    wrapper = (package_root/"bin/agenticos-operator-presence").read
+    expected = wrapper.match(/^TRANSITION_CLI_SHA256='([0-9a-f]{64})'$/)&.captures&.first
+    actual = Digest::SHA256.file(package_root/"build/verification-transition.js").hexdigest
+    assert_equal actual, expected, "operator-presence wrapper must bind the Homebrew-transformed CLI"
   end
 end

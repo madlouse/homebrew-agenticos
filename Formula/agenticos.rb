@@ -5,9 +5,9 @@ require "digest"
 class Agenticos < Formula
   desc "AI-native project management MCP server for coding agents"
   homepage "https://github.com/madlouse/AgenticOS"
-  url "https://github.com/madlouse/homebrew-agenticos/releases/download/v0.7.0/agenticos-mcp-0.7.0.tgz"
-  version "0.7.0"
-  sha256 "a5c109487a8459acb766fd81de29032a2ec75f9f5aed745d341f30fbcd929667"
+  url "https://github.com/madlouse/homebrew-agenticos/releases/download/v0.7.1/agenticos-mcp-0.7.1.tgz"
+  version "0.7.1"
+  sha256 "30aef504c69d2594602b8f551610875232e9ddcfb5dbf27fe01ab553f2f1047d"
   license "MIT"
 
   depends_on "node"

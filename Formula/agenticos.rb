@@ -4,9 +4,9 @@ require "json"
 class Agenticos < Formula
   desc "Unhobbled project physics and two-tier memory micro-kernel"
   homepage "https://github.com/madlouse/AgenticOS"
-  url "https://github.com/madlouse/homebrew-agenticos/releases/download/v1.1.4/agenticos-1.1.4.tgz"
-  version "1.1.4"
-  sha256 "61ddee2ebbc361569eac85501559e91f46a9d9f42d032589b2ebaf7393bcfb05"
+  url "https://github.com/madlouse/homebrew-agenticos/releases/download/v1.2.0/agenticos-1.2.0.tgz"
+  version "1.2.0"
+  sha256 "d7a5b46b9df7fd4d5acbfb72efae82cc3a91e1e3b2a1cf87d2e0c081fc53693b"
   license "MIT"
 
   depends_on "node"
@@ -43,9 +43,9 @@ class Agenticos < Formula
            export AGENTICOS_HOME="#{var}/agenticos"
 
       2. Sync MCP server entries across Claude Code, Codex CLI, Cursor, Gemini, Hermes Agent,
-         and (when ~/.gemini/antigravity exists) Antigravity:
+         and (when ~/.gemini/config/mcp_config.json or ~/.gemini/antigravity exists) Antigravity:
            agenticos sync --home "$AGENTICOS_HOME"
-         (Pass --skills-dir <dir> to link skills into the 6 supported skill directories.)
+         (Pass --skills-dir <dir> to link skills into the 7 supported skill directories.)
 
       3. Verify Node >= 22.5.0 node:sqlite, harness configs, and legacy hints:
            agenticos doctor --home "$AGENTICOS_HOME"

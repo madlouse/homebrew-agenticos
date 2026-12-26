@@ -1,4 +1,4 @@
-# homebrew-agenticos (`v1.1.4`)
+# homebrew-agenticos (`v1.2.0`)
 
 Homebrew tap template for [AgenticOS](https://github.com/madlouse/AgenticOS) — the unhobbled cross-harness project physics and two-tier progressive memory micro-kernel (`Node.js >= 22.5.0`, built-in `node:sqlite`).
 
@@ -22,7 +22,7 @@ Homebrew installs two executables on your `PATH`:
 - `agenticos` — Unified operator & agent CLI (`register`, `discover`, `boot`, `status`, `init-entry`, `sync`, `doctor`, `worktree`, `recall`, `record`, `verify`, `attest-review`, `closeout-check`, `mcp`)
 - `agenticos-mcp` — Silent stdio MCP server shim (exposing the 7-tool `<= 6.5 KB` MCP surface while suppressing Node `ExperimentalWarning` on `stderr` and preserving `NODE_OPTIONS` / `AGENTICOS_WORKSPACE`)
 
-## Post-Install Setup (`v1.1+`)
+## Post-Install Setup (`v1.2+`)
 
 1. Set `AGENTICOS_HOME` in `~/.zshrc` or `~/.bashrc` (and optionally `launchctl setenv AGENTICOS_HOME ...` for macOS GUI apps):
    ```bash
@@ -30,7 +30,7 @@ Homebrew installs two executables on your `PATH`:
    export AGENTICOS_HOME="$(brew --prefix)/var/agenticos"
    ```
 
-2. Sync MCP server configurations across **Claude Code**, **Codex CLI**, **Cursor**, **Gemini**, **Hermes Agent**, and (when `~/.gemini/antigravity` exists or `--harnesses antigravity` is passed) **Antigravity** (comment-preserving YAML CST edit for Hermes, non-destructive `lstat` per-skill symlinks across all 6 skill directories if `--skills-dir` is supplied):
+2. Sync MCP server configurations across **Claude Code**, **Codex CLI**, **Cursor**, **Gemini**, **Hermes Agent**, and (when `~/.gemini/config` or `~/.gemini/antigravity` exists or `--harnesses antigravity` is passed) **Antigravity** (comment-preserving YAML CST edit for Hermes, non-destructive `lstat` per-skill symlinks across all 7 skill directories if `--skills-dir` is supplied):
    ```bash
    agenticos sync --home "$AGENTICOS_HOME"
    ```
@@ -69,7 +69,7 @@ Homebrew installs two executables on your `PATH`:
 
 4. Register or upgrade repositories:
    ```bash
-   # Upgrade an existing v0.7.4 project to v1.1 clean contract & thin-pointer entry files
+   # Upgrade an existing v0.7.4 project to v1.2 clean contract & thin-pointer entry files
    agenticos register /path/to/project --upgrade-v1
    agenticos init-entry --project <project_id>
 
@@ -85,4 +85,4 @@ agenticos --version
 agenticos doctor
 ```
 
-Restart long-lived AI IDE/CLI sessions after upgrading so they spawn the updated `agenticos-mcp` binary (`1.1.4`). For existing `v0.4.x` / `v0.7.4` macOS workstations, follow the full backup, dual-track compatibility, and rollback procedure in [`../docs/upgrade-v0-to-v1.md`](../docs/upgrade-v0-to-v1.md).
+Restart long-lived AI IDE/CLI sessions after upgrading so they spawn the updated `agenticos-mcp` binary (`1.2.0`). For existing `v0.4.x` / `v0.7.4` macOS workstations, follow the full backup, dual-track compatibility, and rollback procedure in [`../docs/upgrade-v0-to-v1.md`](../docs/upgrade-v0-to-v1.md).

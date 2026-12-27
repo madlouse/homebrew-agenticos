@@ -4,9 +4,9 @@ require "json"
 class Agenticos < Formula
   desc "Unhobbled project physics and two-tier memory micro-kernel"
   homepage "https://github.com/madlouse/AgenticOS"
-  url "https://github.com/madlouse/homebrew-agenticos/releases/download/v1.2.1/agenticos-1.2.1.tgz"
-  version "1.2.1"
-  sha256 "38feaa10c11f662b1dccfc5e67268939e3f051a842706c625188ab57d8c2cdfe"
+  url "https://github.com/madlouse/homebrew-agenticos/releases/download/v1.2.2/agenticos-1.2.2.tgz"
+  version "1.2.2"
+  sha256 "262e42e2bda592f51ab46aa90c03c5ab865dca3e4b27b83d5eca87d1bacf747a"
   license "MIT"
 
   depends_on "node"

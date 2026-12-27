@@ -1,4 +1,4 @@
-# homebrew-agenticos (`v1.2.1`)
+# homebrew-agenticos (`v1.2.2`)
 
 Homebrew tap template for [AgenticOS](https://github.com/madlouse/AgenticOS) — the unhobbled cross-harness project physics and two-tier progressive memory micro-kernel (`Node.js >= 22.5.0`, built-in `node:sqlite`).
 
@@ -20,7 +20,7 @@ brew install agenticos
 Homebrew installs two executables on your `PATH`:
 
 - `agenticos` — Unified operator & agent CLI (`register`, `discover`, `boot`, `status`, `init-entry`, `sync`, `doctor`, `worktree`, `recall`, `record`, `verify`, `attest-review`, `closeout-check`, `mcp`)
-- `agenticos-mcp` — Silent stdio MCP server shim (exposing the 7-tool `<= 6.5 KB` MCP surface while suppressing Node `ExperimentalWarning` on `stderr` and preserving `NODE_OPTIONS` / `AGENTICOS_WORKSPACE`)
+- `agenticos-mcp` — Silent stdio MCP server shim (exposing the 7-tool `<= 7.2 KB` MCP surface while suppressing Node `ExperimentalWarning` on `stderr` and preserving `NODE_OPTIONS` / `AGENTICOS_WORKSPACE`)
 
 ## Post-Install Setup (`v1.2+`)
 
@@ -85,4 +85,4 @@ agenticos --version
 agenticos doctor
 ```
 
-Restart long-lived AI IDE/CLI sessions after upgrading so they spawn the updated `agenticos-mcp` binary (`1.2.1`). For existing `v0.4.x` / `v0.7.4` macOS workstations, follow the full backup, dual-track compatibility, and rollback procedure in [`../docs/upgrade-v0-to-v1.md`](../docs/upgrade-v0-to-v1.md).
+Restart long-lived AI IDE/CLI sessions after upgrading so they spawn the updated `agenticos-mcp` binary (`1.2.2`). For existing `v0.4.x` / `v0.7.4` macOS workstations, follow the full backup, dual-track compatibility, and rollback procedure in [`../docs/upgrade-v0-to-v1.md`](../docs/upgrade-v0-to-v1.md).
